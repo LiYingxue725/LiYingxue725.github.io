@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李映雪 - 个人简介</title>
+    <style>
+        :root {
+            --primary: #1a3a5c;
+            --primary-light: #2c5f8a;
+            --accent: #c9a96e;
+            --bg: #f8f7f4;
+            --card-bg: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #5a5a5a;
+            --text-lighter: #888888;
+            --border: #e8e5df;
+            --shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --shadow-hover: 0 6px 24px rgba(0,0,0,0.10);
+            --radius: 10px;
+            --transition: 0.25s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", "Songti SC", "SimSun", "KaiTi", serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            letter-spacing: 0.01em;
+        }
+
+        /* ===== Hero Header ===== */
+        .hero {
+            background: linear-gradient(160deg, var(--primary) 0%, #0d2137 50%, var(--primary-light) 100%);
+            color: #fff;
+            padding: 60px 40px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 {
+            font-size: 3em;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
+        }
+        .hero .subtitle {
+            font-size: 1.15em;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 24px;
+        }
+        .hero .contact-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            font-size: 0.95em;
+            color: rgba(255,255,255,0.85);
+        }
+        .hero .contact-row span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hero .contact-row .icon {
+            font-size: 1.1em;
+        }
+
+        /* ===== Layout ===== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+        section {
+            margin: 40px auto;
+        }
+
+        /* ===== Section Title ===== */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .section-title .num {
+            font-family: "Georgia", "Noto Serif SC", serif;
+            font-size: 0.9em;
+            color: var(--accent);
+            font-style: italic;
+            min-width: 24px;
+        }
+        .section-title h2 {
+            font-size: 1.55em;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.04em;
+            position: relative;
+        }
+        .section-title .line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            margin-left: 8px;
+        }
+
+        /* ===== Card ===== */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px 34px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: box-shadow var(--transition), transform var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-1px);
+        }
+
+        /* ===== Education ===== */
+        .edu-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .edu-card .school {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .edu-card .degree {
+            font-size: 1.0em;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .edu-card .date {
+            font-size: 0.88em;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .edu-card .meta {
+            font-size: 0.92em;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .edu-card .meta strong {
+            color: var(--primary-light);
+        }
+        .edu-card .courses {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .edu-card .course-tag {
+            background: #f0ede6;
+            color: var(--primary-light);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.83em;
+            font-weight: 500;
+        }
+
+        /* ===== Publications ===== */
+        .pub-item {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .pub-item:last-child { border-bottom: none; }
+        .pub-item .pub-title {
+            font-size: 1.02em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+        .pub-item .pub-meta {
+            font-size: 0.88em;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .pub-item .pub-meta .label {
+            display: inline-block;
+            font-size: 0.78em;
+            font-weight: 600;
+            padding: 1px 10px;
+            border-radius: 3px;
+            margin-right: 4px;
+        }
+        .label-first { background: #e8f0e8; color: #2d6a2d; }
+        .label-fourth { background: #f0e8e0; color: #8a5a2a; }
+        .label-published { background: #e0eaf5; color: #2a5a8a; }
+        .label-submitted { background: #f5f0e0; color: #8a7a2a; }
+        .pub-stats {
+            text-align: center;
+            padding: 16px 0 8px;
+            font-size: 0.92em;
+            color: var(--text-light);
+        }
+        .pub-stats strong { color: var(--primary-light); }
+
+        /* ===== Skills ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .skill-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .skill-card h3 {
+            font-size: 1.05em;
+            color: var(--primary);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-card h3 .icon { font-size: 1.3em; }
+        .skill-bar {
+            margin-bottom: 14px;
+        }
+        .skill-bar:last-child { margin-bottom: 0; }
+        .skill-bar .name {
+            font-size: 0.9em;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .skill-bar .bar-bg {
+            height: 6px;
+            background: #e8e5df;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .skill-bar .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+            border-radius: 3px;
+        }
+
+        /* ===== Research ===== */
+        .research-list {
+            list-style: none;
+        }
+        .research-list li {
+            position: relative;
+            padding: 10px 0 10px 28px;
+            line-height: 1.7;
+            color: var(--text);
+            font-size: 0.96em;
+        }
+        .research-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18px;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* ===== Honors ===== */
+        .honors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        .honor-item {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 0.92em;
+            color: var(--text);
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .honor-item .honor-icon {
+            font-size: 1.2em;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-lighter);
+            font-size: 0.85em;
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+        }
+
+        /* ===== Enhanced Publications for "已发表" ===== */
+        .pub-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: baseline;
+        }
+        .journal {
+            font-weight: 600;
+            color: var(--text);
+        }
+        .status-tag {
+            display: inline-block;
+            font-size: 0.78em;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .status-pub { background: #e3f0e3; color: #1e5e1e; }
+        .status-rec { background: #e3ecf0; color: #1e4e5e; }
+        .status-wait { background: #f0ece3; color: #5e4e1e; }
+        .status-sub { background: #f0e8e3; color: #5e3e1e; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2em; }
+            .hero .contact-row { gap: 12px; font-size: 0.85em; }
+            .edu-block { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 16px; }
+            .card { padding: 20px 22px; }
+            section { margin: 30px auto; }
+        }
+
+        @media print {
+            .hero { background: var(--primary) !important; -webkit-print-color-adjust: exact; }
+            .card, .skill-card, .honor-item { box-shadow: none; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+    <div class="hero-content">
+        <h1>李映雪</h1>
+        <p class="subtitle">城乡规划 · 硕士研究生 · 城市更新与空间治理方向</p>
+        <div class="contact-row">
+            <span><span class="icon">📞</span> 13836100430</span>
+            <span><span class="icon">✉️</span> liyingxue725@163.com</span>
+            <span><span class="icon">📍</span> 黑龙江哈尔滨</span>
+            <span><span class="icon">🎂</span> 2001.07</span>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+<!-- ===== Education ===== -->
+<section>
+    <div class="section-title">
+        <span class="num">01.</span>
+        <h2>教育背景</h2>
+        <span class="line"></span>
+    </div>
+    <div class="edu-block">
+        <!-- Master -->
+        <div class="card edu-card">
+            <div class="school">南京大学</div>
+            <div class="degree">城乡规划 · 硕士在读</div>
+            <div class="date">2024.09 — 2027.06</div>
+            <div class="meta">
+                <strong>GPA: 4.45 / 5.0</strong> &nbsp;|&nbsp; 排名: <strong>16 / 72</strong><br>
+                建筑与城市规划学院
+            </div>
+            <div class="courses">
+                <span class="course-tag">城乡规划理论与实践 94</span>
+                <span class="course-tag">建筑与城市研究方法 93</span>
+                <span class="course-tag">城市住房与社会问题 91</span>
+                <span class="course-tag">实证金融 90</span>
+            </div>
+        </div>
+        <!-- Bachelor -->
+        <div class="card edu-card">
+            <div class="school">郑州大学</div>
+            <div class="degree">城乡规划 · 工学学士</div>
+            <div class="date">2019.09 — 2024.06</div>
+            <div class="meta">
+                <strong>GPA: 3.76 / 4.0</strong> &nbsp;|&nbsp; 排名: <strong>1 / 38</strong><br>
+                建筑学院
+            </div>
+            <div class="courses">
+                <span class="course-tag">中外城市发展与规划史 90</span>
+                <span class="course-tag">城乡规划原理 Ⅰ 99</span>
+                <span class="course-tag">城乡规划原理 Ⅱ 92</span>
+                <span class="course-tag">城市社会学 93</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Publications ===== -->
+<section>
+    <div class="section-title">
+        <span class="num">02.</span>
+        <h2>学术成果</h2>
+        <span class="line"></span>
+    </div>
+    <div class="card">
+        <p class="pub-stats">
+            已发表论文 <strong>3</strong> 篇（一作 <strong>2</strong> 篇）&nbsp;|&nbsp;
+            在投论文 <strong>3</strong> 篇&nbsp;|&nbsp;
+            在写论文 <strong>1</strong> 篇
+        </p>
+
+        <!-- Pub 1 -->
+        <div class="pub-item">
+            <div class="pub-title">从博弈到协同：社区自主更新的多中心治理策略——以南京市石榴新村为例</div>
+            <div class="pub-meta">
+                <span class="label label-first">第一作者</span>
+                <span class="status-tag status-pub">已见刊</span>
+                <span class="journal">《现代城市研究》</span>（北核、CSSCI扩展版）2026.03期
+                <br>负责：理论框架构建、调研访谈、资料梳理、插图绘制及全文撰写
+            </div>
+        </div>
+
+        <!-- Pub 2 -->
+        <div class="pub-item">
+            <div class="pub-title">"工改居"类更新项目的多主体利益平衡路径探索——以"沈海热电厂-东贸库"更新项目为例</div>
+            <div class="pub-meta">
+                <span class="label label-first">第一作者</span>
+                <span class="status-tag status-rec">已收录</span>
+                <span class="journal">2025中国城市规划年会论文集</span>（03城市更新）
+                <br>负责：理论框架构建、调研访谈、资料梳理、插图绘制及全文撰写
+            </div>
+        </div>
+
+        <!-- Pub 3 -->
+        <div class="pub-item">
+            <div class="pub-title">"精准调适"：城市发展中"适宜制度距离"的阐释与规划应对——基于南京江北新区的实证</div>
+            <div class="pub-meta">
+                <span class="label label-fourth">第四作者</span>
+                <span class="status-tag status-wait">待见刊</span>
+                <span class="journal">《城市发展研究》</span>（北核、CSSCI）2026.06期
+                <br>负责：理论框架探讨、资料梳理、部分插图绘制及部分内容撰写
+            </div>
+        </div>
+
+        <!-- Pub 4 -->
+        <div class="pub-item">
+            <div class="pub-title">社区自主更新协同治理的制度规则：形成、失配与调适——基于南京市虎踞北路4号5幢的实证</div>
+            <div class="pub-meta">
+                <span class="label label-first">第一作者</span>
+                <span class="status-tag status-sub">在投</span>
+                <span class="journal">《现代城市研究》</span>（独立完成）
+            </div>
+        </div>
+
+        <!-- Pub 5 -->
+        <div class="pub-item">
+            <div class="pub-title">面向财政可持续城市更新的空间治理模式研究——基于南京市若干典型的实证</div>
+            <div class="pub-meta">
+                <span class="label label-first">第一作者</span>
+                <span class="status-tag status-sub">在投</span>
+                <span class="journal">2026城市规划年会</span>（独立完成）
+            </div>
+        </div>
+
+        <!-- Pub 6 -->
+        <div class="pub-item">
+            <div class="pub-title">空间正义视角下"城中厂"片区的社区化再生产路径探索——以郑州市热电厂片区为例</div>
+            <div class="pub-meta">
+                <span class="label label-first">第一作者</span>
+                <span class="status-tag status-sub">在投</span>
+                <span class="journal">2026城市规划年会</span>（独立完成）
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Skills ===== -->
+<section>
+    <div class="section-title">
+        <span class="num">03.</span>
+        <h2>专业技能</h2>
+        <span class="line"></span>
+    </div>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <h3><span class="icon">🔤</span>语言能力</h3>
+            <div class="skill-bar">
+                <div class="name">英语 CET-6 591分</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="name">外文文献阅读能力</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div>
+            </div>
+        </div>
+        <div class="skill-card">
+            <h3><span class="icon">🛠️</span>研究工具</h3>
+            <div class="skill-bar">
+                <div class="name">GIS 空间分析（回归/网络/缓冲区/自相关）</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:82%"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="name">SPSS 统计分析与计量工具</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Research Experience ===== -->
+<section>
+    <div class="section-title">
+        <span class="num">04.</span>
+        <h2>科研与实践经历</h2>
+        <span class="line"></span>
+    </div>
+    <div class="card">
+        <ul class="research-list">
+            <li>参与 2024年<b>国家社会科学基金重大项目</b>"中国城市转型发展的动力与机制研究"（项目编号：24&ZD148）</li>
+            <li>参与<b>国家自然科学基金项目</b>"区域协同发展中制度距离的效应测度、作用机制与消减路径研究——基于长三角地区的实证"（项目编号：52478059）</li>
+            <li>参与《马鞍山城市空间发展战略与"十五五"近期规划》《国内外小城镇建设经验做法和典型案例》的编制工作</li>
+            <li>参与南京市栖霞区<b>社区规划师</b>项目，独自完成迈皋桥街道省电建宿舍小区广场的改造方案</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== Honors ===== -->
+<section>
+    <div class="section-title">
+        <span class="num">05.</span>
+        <h2>荣誉奖项</h2>
+        <span class="line"></span>
+    </div>
+    <div class="honors-grid">
+        <div class="honor-item"><span class="honor-icon">🏆</span>南京大学一等学业奖学金</div>
+        <div class="honor-item"><span class="honor-icon">🏅</span>南京大学优秀研究生</div>
+        <div class="honor-item"><span class="honor-icon">⭐</span>南京大学优秀共青团员</div>
+        <div class="honor-item"><span class="honor-icon">🎖️</span>郑州大学"优秀学生干部""优秀团干部"</div>
+        <div class="honor-item"><span class="honor-icon">⭐</span>郑州大学"优秀团员"（连续两年）</div>
+        <div class="honor-item"><span class="honor-icon">🌟</span>郑州大学"三好学生"（连续两年）</div>
+        <div class="honor-item"><span class="honor-icon">🥇</span>郑州大学优秀学生奖学金一等奖（连续三年）</div>
+        <div class="honor-item"><span class="honor-icon">💎</span>郑州大学"小米奖学金"</div>
+        <div class="honor-item"><span class="honor-icon">📜</span>建筑学院"赵鸿甫奖学金""省规划院奖学金"（连续三年）</div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 李映雪 · 南京大学建筑与城市规划学院</p>
+</footer>
+
+</body>
+</html>
